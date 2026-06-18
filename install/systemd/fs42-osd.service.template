@@ -1,14 +1,15 @@
 [Unit]
 Description=FieldStation42 On-Screen Display
-After=graphical-session.target fs42.service
-Requires=graphical-session.target
+After=graphical-session.target fs42.service fs42-xvfb.service
+Requires=graphical-session.target fs42.service fs42-xvfb.service
 PartOf=fs42.service
 
 [Service]
 Type=simple
 WorkingDirectory=__INSTALL_DIR__
-Environment="DISPLAY=:0"
-ExecStartPre=/bin/sleep 10
+Environment="WAYLAND_DISPLAY="
+Environment="XAUTHORITY="
+EnvironmentFile=__INSTALL_DIR__/.env
 ExecStart=__INSTALL_DIR__/env/bin/python3 fs42/osd/main.py
 Restart=always
 RestartSec=5

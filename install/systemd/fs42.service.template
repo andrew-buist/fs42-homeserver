@@ -1,15 +1,16 @@
 [Unit]
 Description=FieldStation42 Field Player
-After=graphical-session.target
-Requires=graphical-session.target
+After=graphical-session.target fs42-xvfb.service
+Requires=graphical-session.target fs42-xvfb.service
 
 [Service]
 Type=simple
 WorkingDirectory=__INSTALL_DIR__
-Environment="DISPLAY=:0"
-ExecStartPre=/bin/bash -c 'if [ ! -f /tmp/fs42-started ]; then sleep 5; touch /tmp/fs42-started; fi'
+Environment="WAYLAND_DISPLAY="
+Environment="XAUTHORITY="
+EnvironmentFile=__INSTALL_DIR__/.env
 ExecStart=__INSTALL_DIR__/env/bin/python3 field_player.py
-Restart=on-failure
+Restart=always
 RestartSec=10
 StandardOutput=journal
 StandardError=journal

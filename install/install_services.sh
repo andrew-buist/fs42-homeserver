@@ -48,6 +48,15 @@ for template in "$INSTALL_DIR/install/systemd/"*.template; do
     fi
 done
 
+# Install helper scripts (make executable)
+BIN_DIR="$INSTALL_DIR/bin"
+mkdir -p "$BIN_DIR"
+if [ -f "$INSTALL_DIR/install/systemd/fs42-rtsp.sh" ]; then
+    sed "s|__INSTALL_DIR__|$INSTALL_DIR|g" "$INSTALL_DIR/install/systemd/fs42-rtsp.sh" > "$BIN_DIR/fs42-rtsp.sh"
+    chmod +x "$BIN_DIR/fs42-rtsp.sh"
+    echo -e "${CHECK} Installed fs42-rtsp helper to $BIN_DIR/fs42-rtsp.sh"
+fi
+
 echo ""
 echo -e "${INFO} Reloading systemd daemon..."
 systemctl --user daemon-reload
@@ -90,6 +99,25 @@ read -p "Enable fs42-osd.service? (y/N): " enable_osd
 if [[ "$enable_osd" =~ ^[Yy]$ ]]; then
     SERVICES_TO_ENABLE+=("fs42-osd.service")
 fi
+
+# Add the required Xvfb service automatically
+if [[ ${#SERVICES_TO_ENABLE[@]} -gt 0 ]]; then
+    SERVICES_TO_ENABLE+=("fs42-xvfb.service")
+fi
+
+# Ensure RTSP capture and Xvfb are always installed (non-optional)
+for req in "fs42-rtsp.service" "fs42-xvfb.service"; do
+    found=0
+    for s in "${SERVICES_TO_ENABLE[@]}"; do
+        if [[ "$s" == "$req" ]]; then
+            found=1
+            break
+        fi
+    done
+    if [[ $found -eq 0 ]]; then
+        SERVICES_TO_ENABLE+=("$req")
+    fi
+done
 
 # Enable selected services
 if [ ${#SERVICES_TO_ENABLE[@]} -eq 0 ]; then

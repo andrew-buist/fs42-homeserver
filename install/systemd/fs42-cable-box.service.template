@@ -1,6 +1,7 @@
 [Unit]
 Description=FieldStation42 Cable Box
-After=network.target
+After=network.target fs42-xvfb.service
+Requires=network.target fs42-xvfb.service
 
 [Service]
 Type=simple

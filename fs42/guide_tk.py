@@ -24,31 +24,30 @@ class GuideWindowConf:
         self.pad = 10
 
         self.messages = [
-            "Hello FieldStation42\nGuide preview",
-            "Cheers!\nFrom us to you!",
-            "FieldStation42 Guide\nOn cable mode.",
+            "Default messages",
+            "You probably need to change this in your guide JSON"
         ]
         self.message_rotation_rate = 10
         self.message_fg = "white"
         self.message_font_family = "Arial"
-        self.message_font_size = 25
+        self.message_font_size = 12
 
         self.images = []
 
         self.network_font_family = "Arial"
-        self.network_font_size = 12
+        self.network_font_size = 10
         self.network_width_divisor = 6.0
 
         self.schedule_font_family = "Arial"
-        self.schedule_font_size = 12
+        self.schedule_font_size = 10
         self.schedule_highlight_fg = "yellow"
         self.schedule_fg = "white"
 
         self.schedule_border_width = 4
         self.schedule_border_relief = "raised"
 
-        self.footer_messages = ["You are watching FieldStation42", "Now with cable mode."]
-        self.footer_height = 50
+        self.footer_messages = ["You are watching AndiTV"]
+        self.footer_height = 60
 
         self.schedule_row_count = 3
         self.schedule_col_count = 3
@@ -61,12 +60,12 @@ class GuideWindowConf:
 
         # Ratio of top section height to total height (0.0 to 1.0)
         # 0.5 = 50/50 split, 0.3 = 30% top / 70% bottom, etc.
-        self.top_section_ratio = 0.5
+        self.top_section_ratio = 0.35
 
         # Row height constraints for responsive sizing
-        self.target_row_height = 60  # Target height for schedule rows
-        self.min_row_height = 40     # Minimum height for schedule rows
-        self.max_row_height = 80     # Maximum height for schedule rows
+        self.target_row_height = 40  # Target height for schedule rows
+        self.min_row_height = 20    # Minimum height for schedule rows
+        self.max_row_height = 40   # Maximum height for schedule rows
 
         self._calc_internals()
 
@@ -249,7 +248,7 @@ class ScheduleFrame(tk.Frame):
         )
         self.canvas = tk.Canvas(
             self,
-            bg="green",
+            bg="blue4",
             height=self.conf.bottom_section_height - self.conf.sched_h,
             width=self.conf.width,
             scrollregion=(0, 0, canvas_h, self.conf.width),

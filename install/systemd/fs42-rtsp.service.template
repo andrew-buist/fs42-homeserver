@@ -1,0 +1,19 @@
+[Unit]
+Description=FieldStation42 RTSP stream (captures :99)
+After=fs42.service fs42-osd.service fs42-remote-controller.service fs42-cable-box.service fs42-xvfb.service
+Wants=fs42.service fs42-xvfb.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/andi/FieldStation42
+EnvironmentFile=/home/andi/FieldStation42/.env
+Environment="WAYLAND_DISPLAY="
+Environment="XAUTHORITY="
+ExecStart=__INSTALL_DIR__/bin/fs42-rtsp.sh
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -42,8 +42,8 @@ LOCK_FILE="/tmp/.X${DISPLAY_NUM}-lock"
 export DISPLAY=$XVFB_DISPLAY
 
 #Adjust Width and Height to your screen aspect ratio
-WIDTH=1280
-HEIGHT=720
+WIDTH=640
+HEIGHT=480
 FRAMERATE=30
 
 echo "[INFO] Streaming: $URL on display $XVFB_DISPLAY, port $PORT"
