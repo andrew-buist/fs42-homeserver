@@ -72,6 +72,43 @@ class WebRender(QMainWindow):
                     element.play().catch(e => console.log('Autoplay failed:', e));
                 }
             });
+
+            // Find the toggle button
+            const toggle = document.getElementById("ToggleMusic");
+
+            // If the element exists and audio is currently OFF, click it
+            if (toggle && toggle.src.includes("ic_volume_off")) {
+                toggle.click();
+            }
+
+            // Getting rid of scroll bar
+            const container = document.getElementById("container");
+            if (container) {
+                // Remove any scale applied by menus or UI
+                container.style.transform = "none";
+
+                // Force it to fill the screen
+                container.style.position = "fixed";
+                container.style.top = "0";
+                container.style.left = "0";
+                container.style.width = "100vw";
+                container.style.height = "100vh";
+                container.style.margin = "0";
+                container.style.padding = "0";
+                container.style.overflow = "hidden";
+            }
+
+            // Remove scrollbars globally
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+            document.body.style.margin = "0";
+            document.body.style.padding = "0";
+
+            // Seems to scroll out of view of WebAmp
+            try { document.documentElement.style.overflow = 'hidden'; } catch(e) {}
+            try { document.body.style.overflow = 'hidden'; } catch(e) {}
+            try { window.scrollTo(0,0); } catch(e) {}
+            try { document.body.style.margin = '0'; } catch(e) {}
             """
             self.browser.page().runJavaScript(js_code)
         else:

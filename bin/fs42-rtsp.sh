@@ -17,4 +17,9 @@ while [ ! -e "/tmp/.X11-unix/X${DISP_NO}" ] || ! xdpyinfo -display "$DISPLAY" >/
     sleep 1
 done
 
-exec /usr/bin/ffmpeg -f x11grab -framerate 30 -video_size "$VIDEO_SIZE" -i "$DISPLAY" -rtsp_transport tcp -c:v libx264 -preset veryfast -tune zerolatency -pix_fmt yuv420p -f rtsp rtsp://192.168.0.253:8554/channel1
+exec /usr/bin/ffmpeg -f x11grab -framerate 30 -video_size "$VIDEO_SIZE" -i "$DISPLAY" \
+    -f pulse -i default \
+    -rtsp_transport tcp -map 0:v -map 1:a \
+    -c:v libx264 -preset veryfast -tune zerolatency -pix_fmt yuv420p \
+    -c:a aac -b:a 128k -ar 44100 \
+    -f rtsp rtsp://192.168.0.253:8554/channel1

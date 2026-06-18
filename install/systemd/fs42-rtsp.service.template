@@ -11,7 +11,7 @@ Environment="WAYLAND_DISPLAY="
 Environment="XAUTHORITY="
 ExecStart=__INSTALL_DIR__/bin/fs42-rtsp.sh
 Restart=always
-RestartSec=5
+RestartSec=10
 StandardOutput=journal
 StandardError=journal
 
